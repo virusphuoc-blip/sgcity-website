@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="vi" data-theme="neon-saigon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SG City — Game Lái Xe Khám Phá Sài Gòn | Tải Miễn Phí Windows, Android, iOS</title>
+    <meta
+      name="description"
+      content="SG City — game lái xe khám phá Sài Gòn (Godot 4) với bản đồ Quận 1 2×2 km, 32 xe thật (Vios, Camry, Wave, Nouvo...), chơi online tối đa 8 người/phòng, mua nhà, nhiệm vụ. Tải miễn phí."
+    />
+    <link rel="canonical" href="https://sgcity.vhphuoc.io.vn/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#070512" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="SG City" />
+    <meta property="og:url" content="https://sgcity.vhphuoc.io.vn/" />
+    <meta property="og:title" content="SG City — Lái xe khám phá Sài Gòn, thành phố mở online 8 người" />
+    <meta
+      property="og:description"
+      content="Khám phá Quận 1 TP.HCM 2×2 km với 32 xe thật kiểu Sài Gòn, chơi online 8 người/phòng, học lái xe, làm nhiệm vụ, mua nhà. Miễn phí trên Windows, Android & iOS."
+    />
+    <meta property="og:image" content="https://sgcity.vhphuoc.io.vn/og-cover.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SG City — Game Lái Xe Khám Phá Sài Gòn" />
+    <meta
+      name="twitter:description"
+      content="Bản đồ Quận 1 2×2 km, 32 xe thật kiểu Sài Gòn, online 8 người/phòng. Tải game miễn phí."
+    />
+    <meta name="twitter:image" content="https://sgcity.vhphuoc.io.vn/og-cover.svg" />
+
+    <!-- Fonts (Vietnamese supported) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sgcity_theme');
+          if (saved === 'neon-saigon' || saved === 'gta-sunset' || saved === 'cyber-blue') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Announcement Banner (controlled via /quan-tri, hidden when empty) -->
+    <div id="site-banner" class="site-banner" role="status" hidden>
+      <div class="container site-banner-inner">
+        <span id="site-banner-text"></span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#trang-chu" class="brand" aria-label="SG City — Trang chủ">
+          <span class="brand-mark" aria-hidden="true">SG</span>
+          <span class="brand-text">
+            <span class="brand-name">SG CITY</span>
+            <span class="brand-sub">SÀI GÒN OPEN WORLD</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="#trang-chu">Trang chủ</a>
+          <a href="#tinh-nang">Tính năng</a>
+          <a href="#tai-game">Tải game</a>
+          <a href="#cap-nhat">Cập nhật</a>
+          <a href="#lien-he">Liên hệ</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="theme-switcher" role="group" aria-label="Chọn giao diện">
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-pick="neon-saigon"
+              aria-pressed="true"
+              title="Neon Sài Gòn"
+            >
+              <span class="theme-dot theme-dot--neon" aria-hidden="true"></span>
+              <span>Neon</span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-pick="gta-sunset"
+              aria-pressed="false"
+              title="Hoàng hôn GTA"
+            >
+              <span class="theme-dot theme-dot--gta" aria-hidden="true"></span>
+              <span>GTA</span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-pick="cyber-blue"
+              aria-pressed="false"
+              title="Cyber Xanh"
+            >
+              <span class="theme-dot theme-dot--cyber" aria-hidden="true"></span>
+              <span>Cyber</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Mở menu điều hướng"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav class="mobile-drawer-nav" aria-label="Điều hướng di động">
+          <a href="#trang-chu">Trang chủ</a>
+          <a href="#tinh-nang">Tính năng</a>
+          <a href="#tai-game">Tải game</a>
+          <a href="#anh-chup">Ảnh chụp game</a>
+          <a href="#cap-nhat">Cập nhật</a>
+          <a href="#faq">Hỏi đáp</a>
+          <a href="#lien-he">Liên hệ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="trang-chu" class="hero">
+        <div id="hero-skyline-layer" class="hero-skyline-layer" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span class="hero-badge">
+                <span data-version-label>Phiên bản 1.0.1/12/26</span>
+              </span>
+              <span class="hero-badge hero-badge--accent">
+                <span>GODOT 4 • MIỄN PHÍ</span>
+              </span>
+            </div>
+
+            <h1 class="hero-title">SG CITY</h1>
+            <p class="hero-slogan">Lái xe khám phá Sài Gòn — thành phố mở, online 8 người</p>
+            <p class="hero-desc">
+              Cầm lái 32 mẫu xe quen thuộc (Vios, Camry, Wave, Nouvo...) băng qua bản đồ Quận 1 TP.HCM 2×2 km đường phố thật. Chơi đơn tự do, học lái xe, làm nhiệm vụ, mua nhà hoặc lập phòng online tối đa 8 người.
+            </p>
+
+            <div class="hero-cta-group">
+              <a
+                id="hero-btn-windows"
+                href="#tai-game"
+                class="btn btn-primary"
+                aria-disabled="true"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 5.5 10.8 4.4v7.1H3V5.5zm0 13 7.8 1.1v-7H3v5.9zm8.8 1.2L21 21v-8.4h-9.2v7.1zm0-15.4v7.2H21V3l-9.2 1.3z" />
+                </svg>
+                <span data-hero-label="windows">Windows (.exe) — Sắp ra mắt</span>
+              </a>
+
+              <a
+                id="hero-btn-android"
+                href="#tai-game"
+                class="btn btn-secondary"
+                aria-disabled="true"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.6 9.5 19.4 6.4a.5.5 0 0 0-.86-.5l-1.85 3.2A9.8 9.8 0 0 0 12 8c-1.7 0-3.3.4-4.69 1.1L5.46 5.9a.5.5 0 0 0-.86.5L6.4 9.5A8.5 8.5 0 0 0 3 16.5h18a8.5 8.5 0 0 0-3.4-7zM9 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                </svg>
+                <span data-hero-label="android">Android (.apk) — Sắp ra mắt</span>
+              </a>
+
+              <a
+                id="hero-btn-ios"
+                href="#tai-game"
+                class="btn btn-ghost"
+                aria-disabled="true"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.4-.1 0-2.6-1-2.6-3.5zM14.6 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" />
+                </svg>
+                <span data-hero-label="ios">iOS — Sắp ra mắt</span>
+              </a>
+            </div>
+
+            <div class="hero-stats" aria-label="Thông số nổi bật">
+              <div class="stat-pill">
+                <div class="stat-value">2×2 km</div>
+                <div class="stat-label">Bản đồ Quận 1</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-value">32 xe</div>
+                <div class="stat-label">Xe thật Sài Gòn</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-value">8 người</div>
+                <div class="stat-label">Online / phòng</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Chơi miễn phí</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-hud-card" aria-label="Xem nhanh thành phố SG City">
+            <div class="hud-header">
+              <span class="hud-live-dot">QUẬN 1 • TP.HCM</span>
+              <span id="hud-theme-name">NEON SÀI GÒN</span>
+            </div>
+            <div id="hero-preview-frame" class="hud-preview-frame"></div>
+            <div class="hud-tags">
+              <span class="hud-tag">Chơi đơn tự do</span>
+              <span class="hud-tag">Học lái xe</span>
+              <span class="hud-tag">Mua nhà</span>
+              <span class="hud-tag">Vũ khí &amp; cướp xe</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="tinh-nang" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">TÍNH NĂNG NỔI BẬT</span>
+            <h2 class="section-title">Trải nghiệm thành phố mở đậm chất Sài Gòn</h2>
+            <p class="section-subtitle">
+              Xây dựng trên nền tảng Godot 4 nhẹ mượt, kết hợp cảm giác lái xe thực tế với lối chơi thế giới mở tự do.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+              </div>
+              <h3>Bản đồ Quận 1 thật (2×2 km)</h3>
+              <p>Tái hiện mạng lưới đường phố thật trung tâm TP.HCM, đại lộ, vòng xoay và không khí Sài Gòn sống động.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+                  <circle cx="7.5" cy="17.5" r="2.5" />
+                  <circle cx="16.5" cy="17.5" r="2.5" />
+                </svg>
+              </div>
+              <h3>32 xe thật kiểu Sài Gòn</h3>
+              <p>Đầy đủ các dòng xe quen thuộc từ ô tô Vios, Camry đến xe máy Wave, Nouvo và nhiều phương tiện đường phố khác.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Online tối đa 8 người/phòng</h3>
+              <p>Đăng nhập Google để tạo hoặc vào phòng chơi chung với bạn bè, chạy phố hoặc so tốc độ thời gian thực.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="3" x2="12" y2="7" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                  <line x1="3" y1="12" x2="7" y2="12" />
+                  <line x1="17" y1="12" x2="21" y2="12" />
+                </svg>
+              </div>
+              <h3>Vũ khí &amp; cướp xe tự do</h3>
+              <p>Hành động thế giới mở đầy kịch tính: trang bị vũ khí, đối đầu và chiếm bất kỳ chiếc xe nào trên phố.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 10.5 12 3l9 7.5" />
+                  <path d="M5 9.5V21h14V9.5" />
+                  <path d="M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <h3>Mua nhà &amp; sở hữu bất động sản</h3>
+              <p>Tích lũy tiền thưởng trong thành phố để mua nhà tại Sài Gòn, lưu trữ tiến trình và mở rộng bộ sưu tập xe.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3>Nhiệm vụ &amp; học lái xe</h3>
+              <p>Tự do chọn giữa chế độ học lái xe cơ bản, chuỗi nhiệm vụ đa dạng hoặc chạy tự do thư giãn khắp Quận 1.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section (3 Platforms: Windows, Android, iOS) -->
+      <section id="tai-game" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">TẢI GAME MIỄN PHÍ</span>
+            <h2 class="section-title">Chọn nền tảng của bạn</h2>
+            <p class="section-subtitle">
+              Liên kết tải và phiên bản được cập nhật trực tiếp từ hệ thống. Không cần trả phí, cài nhanh trong vài phút.
+            </p>
+          </div>
+
+          <div class="downloads-grid">
+            <!-- Windows Card -->
+            <article class="download-card" data-platform-card="windows">
+              <div class="download-card-top">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.5 10.8 4.4v7.1H3V5.5zm0 13 7.8 1.1v-7H3v5.9zm8.8 1.2L21 21v-8.4h-9.2v7.1zm0-15.4v7.2H21V3l-9.2 1.3z" />
+                  </svg>
+                </div>
+                <span class="platform-status platform-status--soon" data-status="windows">Sắp ra mắt</span>
+              </div>
+
+              <div>
+                <h3>Windows</h3>
+                <p class="download-spec">File cài đặt .exe • 64-bit • Windows 10 / 11</p>
+              </div>
+
+              <div class="download-meta">
+                <div>
+                  <span class="meta-label">Phiên bản</span>
+                  <span class="meta-value" data-version-short>1.0.1/12/26</span>
+                </div>
+                <div>
+                  <span class="meta-label">Dung lượng</span>
+                  <span class="meta-value" data-size="windows">Đang cập nhật</span>
+                </div>
+              </div>
+
+              <a
+                id="dl-btn-windows"
+                href="#tai-game"
+                class="btn btn-primary btn-disabled"
+                aria-disabled="true"
+                rel="noopener noreferrer"
+              >
+                Sắp ra mắt
+              </a>
+            </article>
+
+            <!-- Android Card -->
+            <article class="download-card" data-platform-card="android">
+              <div class="download-card-top">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.6 9.5 19.4 6.4a.5.5 0 0 0-.86-.5l-1.85 3.2A9.8 9.8 0 0 0 12 8c-1.7 0-3.3.4-4.69 1.1L5.46 5.9a.5.5 0 0 0-.86.5L6.4 9.5A8.5 8.5 0 0 0 3 16.5h18a8.5 8.5 0 0 0-3.4-7zM9 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+                  </svg>
+                </div>
+                <span class="platform-status platform-status--soon" data-status="android">Sắp ra mắt</span>
+              </div>
+
+              <div>
+                <h3>Android</h3>
+                <p class="download-spec">Gói cài đặt .apk • Android 8.0 trở lên</p>
+              </div>
+
+              <div class="download-meta">
+                <div>
+                  <span class="meta-label">Phiên bản</span>
+                  <span class="meta-value" data-version-short>1.0.1/12/26</span>
+                </div>
+                <div>
+                  <span class="meta-label">Dung lượng</span>
+                  <span class="meta-value" data-size="android">Đang cập nhật</span>
+                </div>
+              </div>
+
+              <a
+                id="dl-btn-android"
+                href="#tai-game"
+                class="btn btn-secondary btn-disabled"
+                aria-disabled="true"
+                rel="noopener noreferrer"
+              >
+                Sắp ra mắt
+              </a>
+            </article>
+
+            <!-- iOS Card -->
+            <article class="download-card" data-platform-card="ios">
+              <div class="download-card-top">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.4 1.2-2.4-.1 0-2.6-1-2.6-3.5zM14.6 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" />
+                  </svg>
+                </div>
+                <span class="platform-status platform-status--soon" data-status="ios">Sắp ra mắt</span>
+              </div>
+
+              <div>
+                <h3>iOS</h3>
+                <p class="download-spec">App Store / TestFlight • iPhone &amp; iPad</p>
+              </div>
+
+              <div class="download-meta">
+                <div>
+                  <span class="meta-label">Phiên bản</span>
+                  <span class="meta-value" data-version-short>1.0.1/12/26</span>
+                </div>
+                <div>
+                  <span class="meta-label">Dung lượng</span>
+                  <span class="meta-value" data-size="ios">Đang phát triển</span>
+                </div>
+              </div>
+
+              <a
+                id="dl-btn-ios"
+                href="#tai-game"
+                class="btn btn-secondary btn-disabled"
+                aria-disabled="true"
+                rel="noopener noreferrer"
+              >
+                Sắp ra mắt
+              </a>
+            </article>
+          </div>
+
+          <p class="download-note">
+            Mẹo cài đặt: Khi có bản cập nhật mới, bạn chỉ cần tải file mới nhất về và cài đè lên bản cũ mà không cần gỡ sạch dữ liệu trước.
+          </p>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="anh-chup" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">KHÁM PHÁ THẾ GIỚI GAME</span>
+            <h2 class="section-title">Ảnh minh họa &amp; không gian trong SG City</h2>
+            <p class="section-subtitle">
+              Bấm vào từng khung hình để phóng to. Màu sắc minh họa tự động đồng bộ theo giao diện bạn chọn.
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- Changelog Section -->
+      <section id="cap-nhat" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">NHẬT KÝ PHÁT TRIỂN</span>
+            <h2 class="section-title">Cập nhật gần đây</h2>
+            <p class="section-subtitle">
+              Theo dõi các bản vá lỗi, tối ưu bản đồ và tính năng mới nhất của SG City.
+            </p>
+          </div>
+
+          <div id="changelog-list" class="changelog-list"></div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">GIẢI ĐÁP NHANH</span>
+            <h2 class="section-title">Câu hỏi thường gặp</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Cách cài đặt SG City trên Windows và Android như thế nào?</summary>
+              <div class="faq-answer">
+                Trên <strong>Windows</strong>, tải file <code>.exe</code> 64-bit và chạy trực tiếp trên Windows 10/11 (nếu Windows SmartScreen hỏi xác nhận, chọn "More info" → "Run anyway"). Trên <strong>Android</strong>, tải file <code>.apk</code>, bật cho phép cài ứng dụng từ nguồn này trong cài đặt điện thoại rồi mở file để cài đặt.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Game SG City có mất phí không?</summary>
+              <div class="faq-answer">
+                <strong>Không.</strong> SG City hoàn toàn miễn phí để tải về và trải nghiệm tất cả chế độ chơi đơn, học lái xe, làm nhiệm vụ cũng như chơi online cùng bạn bè.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Khi có phiên bản mới thì cập nhật thế nào?</summary>
+              <div class="faq-answer">
+                Bạn chỉ cần quay lại trang chủ <strong>sgcity.vhphuoc.io.vn</strong>, tải bản cài đặt mới nhất về và cài đè lên bản cũ.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Chơi online tối đa 8 người/phòng cần những gì?</summary>
+              <div class="faq-answer">
+                Bạn chỉ cần kết nối Internet ổn định và <strong>đăng nhập bằng tài khoản Google</strong> ngay trong game để tạo phòng hoặc tham gia phòng chơi online cùng tối đa 8 người.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="lien-he" class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="brand">
+              <span class="brand-mark" aria-hidden="true">SG</span>
+              <span class="brand-text">
+                <span class="brand-name">SG CITY</span>
+                <span class="brand-sub">sgcity.vhphuoc.io.vn</span>
+              </span>
+            </div>
+            <p>Bản quyền thuộc VH Phước Media</p>
+          </div>
+
+          <div class="footer-contact">
+            <span>Mail: <a href="mailto:Info@vhphuoc.io.vn">Info@vhphuoc.io.vn</a></span>
+            <span>Zalo: <a href="https://zalo.me/0988474228" target="_blank" rel="noopener noreferrer">0988474228</a></span>
+            <span data-version-label>Phiên bản 1.0.1/12/26</span>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Bản quyền thuộc VH Phước Media — <span data-version-label>Phiên bản 1.0.1/12/26</span></span>
+          <a href="/quan-tri" class="footer-admin-link">Quản trị</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-dialog">
+        <div class="lightbox-bar">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Đóng ảnh phóng to">Đóng</button>
+        </div>
+        <div id="lightbox-body" class="lightbox-body"></div>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

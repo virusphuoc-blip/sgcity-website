@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sgcity.vhphuoc.io.vn/sitemap.xml
