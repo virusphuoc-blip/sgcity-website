@@ -37,7 +37,7 @@ test('resolvePlatformLink handles external links, placeholders, and disabled pla
   });
 
   assert.deepEqual(resolvePlatformLink({ available: true, url: '#' }), {
-    enabled: true,
+    enabled: false,
     href: '#',
     external: false,
   });

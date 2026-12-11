@@ -4,7 +4,7 @@ export function resolvePlatformLink(platform) {
   }
   const url = typeof platform.url === 'string' ? platform.url.trim() : '';
   if (!url || url === '#') {
-    return { enabled: true, href: '#', external: false };
+    return { enabled: false, href: '#', external: false };
   }
   return { enabled: true, href: url, external: /^https?:\/\//i.test(url) };
 }

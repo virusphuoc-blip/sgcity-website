@@ -12,8 +12,22 @@ function applyDownloadConfig(config) {
     const linkEl = document.getElementById(`dl-${key}`);
     if (!linkEl) return;
 
-    const info = resolvePlatformLink(config.platforms?.[key]);
+    const platform = config.platforms?.[key];
+    const info = resolvePlatformLink(platform);
+
+    if (!info.enabled) {
+      linkEl.removeAttribute('href');
+      linkEl.removeAttribute('target');
+      linkEl.removeAttribute('rel');
+      linkEl.setAttribute('aria-disabled', 'true');
+      linkEl.classList.add('btn-disabled');
+      linkEl.textContent = platform?.statusText || 'Sắp ra mắt';
+      return;
+    }
+
     linkEl.setAttribute('href', info.href);
+    linkEl.removeAttribute('aria-disabled');
+    linkEl.classList.remove('btn-disabled');
 
     if (info.external) {
       linkEl.setAttribute('target', '_blank');
