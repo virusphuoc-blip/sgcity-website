@@ -229,6 +229,12 @@ a {
 }
 
 /* Sections */
+.hero,
+.section,
+.site-footer {
+  scroll-margin-top: 72px;
+}
+
 .section {
   padding: 48px 0;
 }
