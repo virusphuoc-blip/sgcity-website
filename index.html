@@ -9,8 +9,9 @@
       content="SG City — game lái xe 3D bối cảnh Sài Gòn với bản đồ Quận 1, 32 xe ô tô và xe máy, chơi đơn và online tối đa 8 người. Tải miễn phí cho Windows và Android."
     />
     <link rel="canonical" href="https://sgcity.vhphuoc.io.vn/" />
+    <link rel="icon" type="image/png" href="/logo-sg-city.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b1020" />
+    <meta name="theme-color" content="#142b30" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -37,7 +38,14 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#dau-trang" class="brand" aria-label="SG City — Trang chủ">
-          <span class="brand-mark" aria-hidden="true">SG</span>
+          <img
+            src="/logo-sg-city.png"
+            alt=""
+            class="brand-logo"
+            width="36"
+            height="36"
+            aria-hidden="true"
+          />
           <span class="brand-name">SG City</span>
         </a>
 
@@ -52,22 +60,58 @@
     <main>
       <!-- 1. Đầu trang -->
       <section id="dau-trang" class="hero">
-        <div class="container hero-inner">
-          <span class="version-pill" data-version-label>Phiên bản 1.0.1/12/26</span>
-          <h1 class="hero-title">SG City</h1>
-          <p class="hero-desc">
-            Game lái xe 3D bối cảnh Sài Gòn với đường phố Quận 1 và 32 mẫu xe quen thuộc. Chơi đơn tự do hoặc lập phòng online tối đa 8 người cùng bạn bè.
-          </p>
-          <div class="hero-actions">
-            <a href="#tai-game" class="btn btn-primary btn-lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 20h14" />
-              </svg>
-              <span>Tải game miễn phí</span>
-            </a>
-            <a href="#tinh-nang" class="btn btn-outline btn-lg">Xem tính năng</a>
+        <div class="container">
+          <div class="hero-frame">
+            <div class="hero-panel">
+              <div class="hero-brand">
+                <img
+                  src="/logo-sg-city.png"
+                  alt="Logo SG City"
+                  class="hero-logo"
+                  width="88"
+                  height="88"
+                />
+                <div class="hero-heading">
+                  <h1 class="hero-title">SG City</h1>
+                  <span class="version-pill" data-version-label>Phiên bản 1.0.1/12/26</span>
+                </div>
+              </div>
+
+              <p class="hero-desc">
+                Game lái xe 3D bối cảnh Sài Gòn với đường phố Quận 1 và 32 mẫu xe quen thuộc. Chơi đơn tự do hoặc lập phòng online tối đa 8 người cùng bạn bè.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#tai-game" class="btn btn-primary btn-menu">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                  <span class="btn-menu-copy">
+                    <span class="btn-menu-title">Tải game miễn phí</span>
+                    <span class="btn-menu-sub">Windows (.exe) · Android (.apk)</span>
+                  </span>
+                </a>
+                <a href="#tinh-nang" class="btn btn-secondary btn-menu">
+                  <span class="btn-menu-copy">
+                    <span class="btn-menu-title">Xem tính năng</span>
+                    <span class="btn-menu-sub">Bản đồ Quận 1 · 32 xe · Online 8 người</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <img
+                src="/hero-bitexco.jpg"
+                alt="Khung cảnh Sài Gòn và sân đáp trực thăng Bitexco từ menu chính SG City"
+                class="hero-image"
+                width="762"
+                height="720"
+              />
+              <span class="hero-caption">Bối cảnh Sài Gòn · Quận 1</span>
+            </div>
           </div>
         </div>
       </section>
@@ -168,7 +212,7 @@
             </li>
 
             <li class="feature-item">
-              <span class="feature-badge feature-badge--sky" aria-hidden="true">
+              <span class="feature-badge feature-badge--teal" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
                   <circle cx="7.5" cy="17.5" r="2.5" />
@@ -182,7 +226,7 @@
             </li>
 
             <li class="feature-item">
-              <span class="feature-badge feature-badge--emerald" aria-hidden="true">
+              <span class="feature-badge feature-badge--amber" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                   <circle cx="9" cy="7" r="4" />
@@ -197,7 +241,7 @@
             </li>
 
             <li class="feature-item">
-              <span class="feature-badge feature-badge--rose" aria-hidden="true">
+              <span class="feature-badge feature-badge--teal" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 7v5l3 3" />
@@ -210,7 +254,7 @@
             </li>
 
             <li class="feature-item">
-              <span class="feature-badge feature-badge--violet" aria-hidden="true">
+              <span class="feature-badge feature-badge--amber" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 18V5l12-2v13" />
                   <circle cx="6" cy="18" r="3" />
@@ -245,7 +289,7 @@
         <div class="contact-links">
           <a href="mailto:Info@vhphuoc.io.vn" class="contact-item">
             <span class="contact-label">Email:</span>
-            <span>Info@vhphuoc.io.vn</span>
+            <span class="contact-value">Info@vhphuoc.io.vn</span>
           </a>
           <a
             href="https://zalo.me/0988474228"
@@ -254,7 +298,7 @@
             class="contact-item"
           >
             <span class="contact-label">Zalo:</span>
-            <span>0988474228</span>
+            <span class="contact-value">0988474228</span>
           </a>
         </div>
 
