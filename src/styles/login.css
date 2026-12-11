@@ -1,0 +1,177 @@
+/* Trang đăng nhập SG City cho game Windows (/login) */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 0 48px;
+}
+
+.login-shell {
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+.login-card {
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--amber);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.login-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.login-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-btn);
+  background: rgba(99, 171, 165, 0.14);
+  border: 1px solid rgba(99, 171, 165, 0.4);
+  color: var(--teal);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.login-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-page [hidden] {
+  display: none !important;
+}
+
+.btn-google {
+  min-height: 52px;
+  font-size: 1rem;
+  gap: 12px;
+}
+
+.btn-google-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.btn-google-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.login-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.login-status[data-tone='info'] {
+  border-color: rgba(99, 171, 165, 0.45);
+  color: var(--ink);
+}
+
+.login-status[data-tone='success'] {
+  background: rgba(99, 171, 165, 0.14);
+  border-color: rgba(99, 171, 165, 0.55);
+  color: #d6f5f1;
+}
+
+.login-status[data-tone='error'] {
+  background: rgba(219, 88, 86, 0.14);
+  border-color: rgba(235, 118, 116, 0.55);
+  color: #ffd8d7;
+}
+
+.login-note {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.login-back-link {
+  color: var(--amber);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login-back-link:hover,
+.login-back-link:focus-visible {
+  color: var(--amber-hover);
+}
+
+@media (max-width: 520px) {
+  .login-main {
+    padding: 24px 0 36px;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+    gap: 16px;
+  }
+
+  .login-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+  }
+}
