@@ -1,0 +1,22 @@
+{
+  "_note": "Chỉnh sửa link tải Windows (.exe), Android (.apk) và số phiên bản tại file duy nhất này. Nếu nền tảng chưa có link thật thì đặt url là \"#\" hoặc đặt available = false.",
+  "version": "1.0.1/12/26",
+  "platforms": {
+    "windows": {
+      "label": "Windows (.exe)",
+      "available": true,
+      "url": "https://u.pcloud.link/publink/show?code=kZ5RKDJZh0XKTkp6pcbgsr5QtKwn4jGeNKalbpW5z5E88FO43kaH"
+    },
+    "android": {
+      "label": "Android (.apk)",
+      "available": true,
+      "url": "https://u.pcloud.link/publink/show?code=kZQRKDJZaECuQcbom244COJw8uLx28rxgzKzc47mRiNALx5zYVoz"
+    },
+    "ios": {
+      "label": "iOS",
+      "available": false,
+      "statusText": "Sắp ra mắt",
+      "url": ""
+    }
+  }
+}

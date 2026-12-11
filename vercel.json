@@ -1,10 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/quan-tri", "destination": "/quan-tri/index.html" },
-    { "source": "/quan-tri/", "destination": "/quan-tri/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",
