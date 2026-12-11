@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập SG City</title>
+    <meta
+      name="description"
+      content="Đăng nhập tài khoản Google cho game lái xe 3D SG City trên Windows."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/logo-sg-city.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#142b30" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="SG City" />
+    <meta property="og:title" content="Đăng nhập SG City" />
+    <meta
+      property="og:description"
+      content="Đăng nhập tài khoản Google để tiếp tục chơi SG City trên Windows."
+    />
+    <meta property="og:image" content="https://sgcity.vhphuoc.io.vn/og-cover.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Đăng nhập SG City" />
+    <meta
+      name="twitter:description"
+      content="Đăng nhập tài khoản Google để tiếp tục chơi SG City trên Windows."
+    />
+    <meta name="twitter:image" content="https://sgcity.vhphuoc.io.vn/og-cover.svg" />
+  </head>
+  <body class="login-page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="SG City — Trang chủ">
+          <img
+            src="/logo-sg-city.png"
+            alt=""
+            class="brand-logo"
+            width="36"
+            height="36"
+            aria-hidden="true"
+          />
+          <span class="brand-name">SG City</span>
+        </a>
+
+        <nav class="nav" aria-label="Điều hướng">
+          <a href="/">Trang chủ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="login-main">
+      <div class="container">
+        <section class="login-shell" aria-labelledby="login-heading">
+          <div class="login-card">
+            <div class="login-brand">
+              <img
+                src="/logo-sg-city.png"
+                alt="Logo SG City"
+                class="login-logo"
+                width="64"
+                height="64"
+              />
+              <div class="login-heading">
+                <h1 id="login-heading" class="login-title">Đăng nhập SG City</h1>
+                <span class="login-badge">Phiên bản Windows</span>
+              </div>
+            </div>
+
+            <p id="login-desc" class="login-desc">
+              Bấm nút bên dưới để đăng nhập bằng tài khoản Google. Sau khi xác thực xong, trình duyệt sẽ tự gửi phiên đăng nhập về game SG City đang mở trên máy của bạn.
+            </p>
+
+            <div class="login-actions">
+              <button
+                id="btn-google-login"
+                type="button"
+                class="btn btn-primary btn-block btn-google"
+                hidden
+              >
+                <span class="btn-google-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      fill="#4285F4"
+                      d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.1A11.99 11.99 0 0 0 12 24z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.27A7.22 7.22 0 0 1 4.9 12c0-.79.14-1.56.38-2.27v-3.1H1.29A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.1z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.63l3.99 3.1c.95-2.85 3.6-4.96 6.72-4.96z"
+                    />
+                  </svg>
+                </span>
+                <span>Đăng nhập bằng Google</span>
+              </button>
+
+              <p
+                id="login-status"
+                class="login-status"
+                role="status"
+                aria-live="polite"
+                data-tone="neutral"
+              >
+                Đang kiểm tra liên kết đăng nhập…
+              </p>
+            </div>
+
+            <p class="login-note">
+              Trang này chỉ gửi thông tin xác thực về game SG City trên máy của bạn (127.0.0.1) và không lưu phiên đăng nhập trên trình duyệt.
+              <a href="/" class="login-back-link">Về trang chủ</a>
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <span>Bản quyền thuộc VH Phước Media</span>
+          <span class="footer-sep" aria-hidden="true">•</span>
+          <span data-version-label>Phiên bản 1.0.1/12/26</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/login.js"></script>
+  </body>
+</html>
